@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-10-19T10:17:34.320Z",
+  "syncedAt": "2026-12-01T18:37:49.494Z",
   "personal": {
     "name": "Mohammed Amine TALHI",
     "phone": {
@@ -74,6 +74,30 @@
         "text": {
           "fr": "Ingénieur en Management Industriel de l’EMINES – UM6P, spécialisé en Supply Chain Management, à l’écoute de nouvelles opportunités en supply chain, planification, ERP/SAP, amélioration continue et digitalisation industrielle. Expérimenté en optimisation des flux, ordonnancement, gestion des stocks et développement d’outils d’aide à la décision, avec une approche analytique et orientée performance.",
           "en": "Industrial Management Engineer from EMINES – UM6P, specialized in Supply Chain Management and open to new opportunities in supply chain, planning, ERP/SAP, continuous improvement, and industrial digitalization. Experienced in flow optimization, scheduling, inventory management, and decision-support tools, with an analytical and performance-driven approach."
+        }
+      },
+      {
+        "id": "sum-data-engineering",
+        "label": "CDI — Data Engineering",
+        "text": {
+          "fr": "Ingénieur EMINES–UM6P, orienté Data Engineering, à la recherche d'un CDI junior. Expérience en analyse de données, modélisation prédictive et développement d'outils d'aide à la décision ; compétences en Python, SQL et Power BI.",
+          "en": "EMINES–UM6P engineer pursuing a junior Data Engineering role. Experience in data analysis, predictive modeling and decision-support tools, with skills in Python, SQL and Power BI."
+        }
+      },
+      {
+        "id": "sum-artefact-app-builder",
+        "label": "App Builder — Artefact",
+        "text": {
+          "fr": "Ingénieur EMINES–UM6P, développeur d'applications métier et d'outils de planification. Python, JavaScript, SQL et développement web front-end/back-end ; expérience en automatisation Excel/VBA et optimisation industrielle. Je souhaite rejoindre Artefact pour transformer les besoins métier en applications simples et utiles.",
+          "en": "EMINES–UM6P engineer building business applications and planning tools with Python, JavaScript and SQL. Experience in full-stack web development, Excel/VBA automation and industrial optimization. Seeking to join Artefact to turn business needs into practical, usable applications."
+        }
+      },
+      {
+        "id": "sum-artefact-data-analyst",
+        "label": "Data Analyst — Artefact",
+        "text": {
+          "fr": "Ingénieur EMINES–UM6P (2026), candidat Data Analyst chez Artefact. Expérience en analyse de données, tableaux de bord Power BI et modélisation prédictive ; compétences en Python, SQL et Excel. Je souhaite transformer les données en analyses utiles aux décisions métier.",
+          "en": "EMINES–UM6P engineering graduate (2026), seeking a Data Analyst role at Artefact. Experience in data analysis, Power BI dashboards and predictive modeling, with skills in Python, SQL and Excel. Keen to turn data into practical insights for business decisions."
         }
       }
     ],
@@ -1511,8 +1535,8 @@
         "en": "Ben Guerir, Morocco"
       },
       "period": {
-        "fr": "2020",
-        "en": "2020"
+        "fr": "2021",
+        "en": "2021"
       },
       "bullets": []
     }
@@ -1620,6 +1644,54 @@
         "en": "Captain of the EMINES and UM6P basketball teams.",
         "fr": "Capitaine des équipes de basketball d'EMINES et de l'UM6P."
       }
+    },
+    {
+      "id": "sk-art-web",
+      "label": {
+        "fr": "Développement web",
+        "en": "Web development"
+      },
+      "value": {
+        "fr": "Python, JavaScript, React, Next.js, Laravel ; interfaces web et back-end.",
+        "en": "Python, JavaScript, React, Next.js, Laravel; web interfaces and back-end development."
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "sk-art-data",
+      "label": {
+        "fr": "Données & intégration",
+        "en": "Data & integration"
+      },
+      "value": {
+        "fr": "SQL, SQLite, APIs REST, Power BI, Excel (Power Query, VBA).",
+        "en": "SQL, SQLite, REST APIs, Power BI, Excel (Power Query, VBA)."
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "sk-art-methods",
+      "label": {
+        "fr": "Métier & planification",
+        "en": "Business & planning"
+      },
+      "value": {
+        "fr": "Planification, allocation sous contraintes, optimisation sous Python/PuLP, automatisation de processus.",
+        "en": "Planning, constrained allocation, Python/PuLP optimization, process automation."
+      },
+      "defaultEnabled": false
+    },
+    {
+      "id": "sk-art-cloud",
+      "label": {
+        "fr": "Cloud — à développer",
+        "en": "Cloud — learning goals"
+      },
+      "value": {
+        "fr": "GCP : Cloud Run, Cloud SQL et BigQuery (objectifs de formation).",
+        "en": "GCP: Cloud Run, Cloud SQL and BigQuery (planned learning)."
+      },
+      "defaultEnabled": false
     }
   ]
 }

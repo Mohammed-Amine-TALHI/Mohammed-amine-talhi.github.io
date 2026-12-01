@@ -39,6 +39,7 @@ type PublishStatus = {
 
 type RemoteStatus = {
   configured: boolean;
+  connected?: boolean;
   httpsPort: number;
   localPort: number;
   origin: string;
@@ -409,6 +410,11 @@ export default function AdminApp() {
             <a href={remoteStatus.adminUrl} className="min-w-0 truncate font-mono text-zinc-500 hover:text-zinc-300">
               {remoteStatus.adminUrl}
             </a>
+          )}
+          {!remoteStatus?.configured && remoteStatus?.error && (
+            <span className="min-w-0 basis-full truncate font-mono text-amber-400/80" title={remoteStatus.error}>
+              {remoteStatus.error}
+            </span>
           )}
           <div className="ml-auto flex gap-2">
             {remoteStatus?.adminUrl && (

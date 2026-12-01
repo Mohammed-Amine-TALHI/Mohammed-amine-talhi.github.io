@@ -132,7 +132,7 @@
     "experiences": {
       "exp-pfe": true,
       "exp-uff": true,
-      "exp-mppdl": true,
+      "exp-mppdl": false,
       "exp-treasurer": true,
       "exp-ocp-intro": true
     }

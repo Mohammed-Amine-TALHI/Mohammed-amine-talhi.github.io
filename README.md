@@ -52,3 +52,6 @@ apart.
 React · TypeScript · Vite · Tailwind CSS · Framer Motion · WebGL
 
 Deployed automatically to GitHub Pages on every push.
+
+Private mobile administration and Tailscale troubleshooting are documented in
+[REMOTE-ADMIN.md](REMOTE-ADMIN.md).

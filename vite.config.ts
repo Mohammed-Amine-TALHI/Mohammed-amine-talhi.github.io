@@ -11,7 +11,7 @@ import { pruneUnused, referencedUrls, UPLOAD_FOLDERS } from './scripts/lib/uploa
 // @ts-expect-error plain ESM helper shared with the scripts/ folder
 import { encodeVideo, posterFrame, probeVideo, compressFile, siteWeight, VIDEO_EXT } from './scripts/lib/media.mjs';
 // @ts-expect-error plain ESM helper shared with the scripts/ folder
-import { configureRemote, inspectRemote } from './scripts/configure-tailscale.mjs';
+import { configureRemote, inspectRemote, HTTPS_PORT, LOCAL_PORT } from './scripts/configure-tailscale.mjs';
 
 const ROOT = process.cwd();
 const CONFIG_PATH = resolve(ROOT, 'src/data/portfolio.config.json');
@@ -207,13 +207,33 @@ function adminApiPlugin(): Plugin {
             try {
               return json(200, inspectRemote());
             } catch (error) {
-              return json(503, { configured: false, error: (error as Error).message });
+              return json(503, {
+                configured: false,
+                connected: false,
+                httpsPort: HTTPS_PORT,
+                localPort: LOCAL_PORT,
+                origin: '',
+                adminUrl: '',
+                error: (error as Error).message,
+              });
             }
           }
 
           if (url === '/__admin/remote' && req.method === 'POST') {
             if (!sameOrigin(req)) return json(403, { error: 'cross-origin remote configuration blocked' });
-            return json(200, configureRemote());
+            try {
+              return json(200, configureRemote());
+            } catch (error) {
+              return json(503, {
+                configured: false,
+                connected: false,
+                httpsPort: HTTPS_PORT,
+                localPort: LOCAL_PORT,
+                origin: '',
+                adminUrl: '',
+                error: (error as Error).message,
+              });
+            }
           }
 
           // ---- image upload (base64 data URL -> public/<folder>/) ----------

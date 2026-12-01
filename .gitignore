@@ -21,6 +21,7 @@ Thumbs.db
 # logs
 npm-debug.log*
 yarn-error.log*
+.logs/
 
 # NOTE
 # src/data/portfolio.config.json IS committed on purpose — it is the content of
