@@ -20,6 +20,7 @@ export default function SafeImage({
   className,
   style,
   onLoaded,
+  priority = false,
 }: {
   src?: string | null;
   fallback?: ReactNode;
@@ -27,6 +28,7 @@ export default function SafeImage({
   className?: string;
   style?: CSSProperties;
   onLoaded?: (ok: boolean) => void;
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -40,7 +42,8 @@ export default function SafeImage({
       src={asset(src)}
       alt={alt}
       // below-the-fold photos wait until the visitor scrolls near them
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       className={className}
       style={style}

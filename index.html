@@ -65,27 +65,76 @@
     <style>
       html { background: #ffffff; color: #14203f; }
       html[data-theme='dark'] { background: #0a0a0f; color: #e4e4ec; }
-      #shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+      #shell { box-sizing: border-box; min-height: 100svh; display: grid; place-items: center; padding: 24px; text-align: center;
         font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
       #shell h1 { margin: 0; font-size: clamp(1.5rem, 6vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; }
-      #shell p { margin: 10px 0 22px; font-size: 0.95rem; opacity: 0.6; }
-      #shell i { display: block; width: 120px; height: 3px; margin: 0 auto; border-radius: 3px; overflow: hidden;
-        background: rgba(128, 128, 128, 0.22); position: relative; }
-      #shell i::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: 3px;
-        background: #e8412a; animation: shell-slide 1.1s ease-in-out infinite; }
-      @keyframes shell-slide { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+      #shell p { margin: 12px 0 28px; font-size: 1rem; opacity: 0.75; }
+      #shell .shell-mark { position: relative; width: 96px; height: 96px; margin: 0 auto 28px; padding: 7px; }
+      #shell .shell-mark img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+      #shell .shell-mark::before { content: ''; position: absolute; inset: 0; border: 2px solid rgba(128,128,128,0.2);
+        border-top-color: #e8412a; border-right-color: #e8412a; border-radius: 50%; animation: shell-orbit 0.85s linear infinite; }
+      #shell .shell-track { display: flex; justify-content: center; gap: 8px; margin: 28px auto 16px; }
+      #shell .shell-track i { width: 32px; height: 4px; border-radius: 4px; background: #e8412a;
+        animation: shell-flow 0.8s ease-in-out infinite alternate; }
+      #shell .shell-track i:nth-child(2) { animation-delay: 0.15s; }
+      #shell .shell-track i:nth-child(3) { animation-delay: 0.3s; }
+      #shell nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      #shell a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 18px;
+        border: 1px solid currentColor; border-radius: 999px; color: inherit; text-decoration: none;
+        font-size: 0.95rem; transition: transform 120ms, background 120ms; }
+      #shell a:hover, #shell a:focus-visible, #shell a[aria-current] { background: #e8412a; color: #fff; border-color: #e8412a; }
+      #shell a:active { transform: scale(0.96); }
+      #shell a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+      #shell .shell-status { font-size: 0.875rem; margin-bottom: 0; min-height: 1.5em; }
+      @keyframes shell-orbit { to { transform: rotate(360deg); } }
+      @keyframes shell-flow { from { opacity: 0.25; transform: scaleX(0.6); } to { opacity: 1; transform: scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        #shell .shell-mark::before, #shell .shell-track i { animation: none; }
+        #shell a { transition: none; }
+      }
     </style>
   </head>
   <body class="bg-ink-950 text-zinc-200 antialiased transition-colors duration-300">
     <div id="root">
       <div id="shell">
         <div>
+          <div class="shell-mark" aria-hidden="true"><img src="/icon-192.png" width="96" height="96" alt="" fetchpriority="high" /></div>
           <h1>Mohammed Amine TALHI</h1>
           <p>Supply Chain Engineer · EMINES – UM6P</p>
-          <i></i>
+          <nav aria-label="Accès rapide" id="shell-nav">
+            <a href="#projects" data-en="Projects">Projets</a>
+            <a href="#experience" data-en="Experience">Expérience</a>
+            <a href="#contact" data-en="Contact">Contact</a>
+          </nav>
+          <div class="shell-track" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="shell-status" id="shell-status" role="status">Chargement du portfolio…</p>
+          <noscript><p>Activez JavaScript pour explorer le portfolio.</p><a href="mailto:mohammed.talhi@emines.um6p.ma">Email</a></noscript>
         </div>
       </div>
     </div>
+    <script>
+      // Usable before the application bundle arrives. Native anchor links keep
+      // the selected destination for React's deferred section navigation.
+      (function () {
+        var shell = document.getElementById('shell');
+        var status = document.getElementById('shell-status');
+        var saved;
+        try { saved = localStorage.getItem('portfolio.lang'); } catch (e) {}
+        var en = saved ? saved === 'en' : !/^fr/i.test(navigator.language);
+        if (en) {
+          document.getElementById('shell-nav').setAttribute('aria-label', 'Quick navigation');
+          shell.querySelectorAll('[data-en]').forEach(function (link) { link.textContent = link.dataset.en; });
+          status.textContent = 'Loading portfolio…';
+        }
+        shell.addEventListener('click', function (event) {
+          var link = event.target.closest('a[data-en]');
+          if (!link) return;
+          shell.querySelectorAll('[data-en]').forEach(function (item) { item.removeAttribute('aria-current'); });
+          link.setAttribute('aria-current', 'location');
+          status.textContent = (en ? 'Opening ' : 'Ouverture : ') + link.textContent + '…';
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

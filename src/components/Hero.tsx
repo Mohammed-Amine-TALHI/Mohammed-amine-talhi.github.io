@@ -12,10 +12,10 @@ import { useDocViewer } from './DocViewer';
 import SafeImage from './SafeImage';
 import { pick, sectionText } from '../lib/sections';
 
-const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.025 } } };
 const item: Variants = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { y: 8 },
+  show: { y: 0, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export default function Hero() {
@@ -46,6 +46,7 @@ export default function Hero() {
             >
               <SafeImage
                 src={config.profile.schoolLogo}
+                priority
                 alt="EMINES – School of Industrial Management, UM6P"
                 className="h-14 w-auto max-w-[min(82vw,24rem)] object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:h-16"
               />
